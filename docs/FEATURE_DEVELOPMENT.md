@@ -1,8 +1,9 @@
 # Feature Development
 
-This file is the **repeatable process for building any one feature**. PROJECT_IMPLEMENTATION.md says *what order*; this says *how*.
+This file is the **repeatable process for building any one feature**. PROJECT_IMPLEMENTATION.md says _what order_; this says _how_.
 
 ## Steps
+
 1. **Spec.** Fill in the template. Resolve open decisions.
 2. **Branch.** `feature/<short-name>`.
 3. **Baseline QA** (TESTING_AND_QA.md): record what works and what is already broken.
@@ -17,8 +18,10 @@ This file is the **repeatable process for building any one feature**. PROJECT_IM
 12. **Report and commit.** Push only when done **and** the owner says so.
 
 ## Spec template
+
 ```md
 ### Feature:
+
 Goal:
 Roles:
 Out of scope:
@@ -33,6 +36,7 @@ Test plan:
 ```
 
 ## Example acceptance criteria: team invitation
+
 - Given a leader with space in the team, when they invite a new email, then one pending invitation is created.
 - Given a full team including pending invitations, when the leader invites again, then the request returns 409.
 - Given a member, when they call the invite API directly, then it returns 403.
@@ -40,6 +44,7 @@ Test plan:
 - Given a user already on a team in this event, when they accept, then it is rejected.
 
 ## Definition of Done
+
 - Acceptance criteria pass.
 - Permission and invalid-input cases tested.
 - Live browser QA passes at mobile and desktop sizes with no unexplained console errors or failed requests.
@@ -49,4 +54,5 @@ Test plan:
 - Untested items and known issues listed.
 
 ## Scope control
+
 New ideas go to a backlog. Do not add them to the current feature.

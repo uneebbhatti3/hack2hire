@@ -1,0 +1,9 @@
+export { BeforeYouJoin } from "./components/before-you-join";
+export { Closing } from "./components/closing";
+export { Faq } from "./components/faq";
+export { Features } from "./components/features";
+export { Hero } from "./components/hero";
+export { Journey } from "./components/journey";
+export { SiteFooter } from "./components/site-footer";
+export { SiteHeader } from "./components/site-header";
+export { PLATFORM_NAME } from "./constants";

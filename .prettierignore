@@ -1,0 +1,17 @@
+# Build output and dependencies
+.next/
+out/
+build/
+node_modules/
+
+# Generated and lock files
+package-lock.json
+next-env.d.ts
+src/generated/
+
+# Local tooling output
+.playwright-mcp/
+coverage/
+
+# Local agent settings
+.claude/
