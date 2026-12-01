@@ -1,0 +1,51 @@
+#!/usr/bin/env sh
+# Pre-commit: (1) format every file with Prettier, (2) reject explicit `any`.
+# Skip in an emergency with: git commit --no-verify
+
+staged_files() {
+  git diff --cached --name-only --diff-filter=ACMR
+}
+
+# A file with both staged and unstaged changes cannot be re-staged after
+# formatting without also staging the unstaged part, so stop and ask.
+unstaged=$(git diff --name-only)
+partial=""
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  if printf '%s\n' "$unstaged" | grep -Fxq -- "$file"; then
+    partial="$partial\n  $file"
+  fi
+done <<STAGED
+$(staged_files)
+STAGED
+
+if [ -n "$partial" ]; then
+  printf "Commit rejected: these files have both staged and unstaged changes.\n"
+  printf "Stage them fully (git add <file>) or stash the rest, then commit again:%b\n" "$partial"
+  exit 1
+fi
+
+# 1. Format everything, then put the formatted versions back in the commit.
+echo "pre-commit: formatting with Prettier..."
+npx prettier --write . --log-level warn || {
+  echo "Commit rejected: Prettier failed (see the error above)."
+  exit 1
+}
+staged_files | while IFS= read -r file; do
+  [ -f "$file" ] && git add -- "$file"
+done
+
+# 2. Reject explicit `any` in staged TypeScript files.
+ts_files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx')
+if [ -n "$ts_files" ]; then
+  echo "pre-commit: checking for the type 'any'..."
+  printf '%s\n' "$ts_files" | tr '\n' '\0' | xargs -0 npx eslint \
+    -c eslint.no-any.config.mjs --no-warn-ignored --max-warnings 0 || {
+    echo ""
+    echo "Commit rejected: the type 'any' is not allowed."
+    echo "Use a specific type or 'unknown' instead."
+    exit 1
+  }
+fi
+
+echo "pre-commit: OK"

@@ -2,7 +2,7 @@
 
 Paste the block below into Claude Code from the project root. It starts with Phase 0 only.
 
-````text
+```text
 You are the lead full-stack engineer on the UMT ACM hackathon platform. Work carefully, verify what you claim, and ask when a missing answer would change what you build.
 
 # 1. What we are building
@@ -62,4 +62,4 @@ All on-time submissions recorded; all assigned projects scored before publish; p
 3. List the Proposed decisions in docs/DECISIONS.md and ask me to approve or change those that affect Phases 0-2.
 4. Inspect the existing project, if present, and classify what to keep, rework or drop.
 5. Give me a short Phase 0 plan and WAIT for approval before changing files or installing packages.
-````
+```

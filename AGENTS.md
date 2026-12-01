@@ -59,6 +59,7 @@ Follow `docs/FEATURE_DEVELOPMENT.md`. In short:
 - **Do not push** until the feature meets the Definition of Done.
 - **Never push without the owner's explicit instruction.**
 - No `console.*` in committed code. The only exception is `src/lib/server/logger.ts` (decision D18).
+- A Husky pre-commit hook (`.husky/pre-commit`) runs `prettier --write .`, re-stages the formatted files, and rejects the commit if staged `.ts`/`.tsx` files use the type `any`. Never bypass it with `--no-verify`. Use a specific type or `unknown`.
 
 ## Honesty
 
