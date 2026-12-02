@@ -7,7 +7,7 @@ node_modules/
 # Generated and lock files
 package-lock.json
 next-env.d.ts
-src/generated/
+generated/
 
 # Local tooling output
 .playwright-mcp/

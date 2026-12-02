@@ -4,7 +4,15 @@
 import tseslint from "typescript-eslint";
 
 export default [
-  { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
+  {
+    ignores: [
+      ".next/**",
+      "out/**",
+      "build/**",
+      "next-env.d.ts",
+      "generated/**",
+    ],
+  },
   {
     files: ["**/*.ts", "**/*.tsx"],
     languageOptions: { parser: tseslint.parser },

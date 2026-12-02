@@ -42,13 +42,13 @@ Add to `components.json`:
 ```yaml
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-    ports: ["127.0.0.1:5432:5432"]
-    volumes: ["pgdata:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:5433:5432"] # 5433: a local PostgreSQL may own 5432
+    volumes: ["hack2hire_pgdata:/var/lib/postgresql"] # 18+ images: mount here, not /data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -57,16 +57,16 @@ services:
     image: axllent/mailpit
     ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
 volumes:
-  pgdata:
+  hack2hire_pgdata:
 ```
 
 ## 5. Environment: create `.env.example`, copy to `.env`
 
 ```dotenv
-POSTGRES_USER=hackathon
+POSTGRES_USER=hack2hire
 POSTGRES_PASSWORD=change-me-local-only
-POSTGRES_DB=hackathon
-DATABASE_URL=postgresql://hackathon:change-me-local-only@localhost:5432/hackathon
+POSTGRES_DB=hack2hire
+DATABASE_URL=postgresql://hack2hire:change-me-local-only@localhost:5433/hack2hire
 BETTER_AUTH_SECRET=
 BETTER_AUTH_URL=http://localhost:3000
 SMTP_HOST=localhost
@@ -81,7 +81,7 @@ Generate a secret with `npx auth@latest secret`. Ensure `.gitignore` has `.env*`
 
 ## 6. Prisma
 
-`npx prisma init`, then follow TRD. Set generator output to `../src/generated/prisma` (relative to the schema). `prisma.config.ts`:
+`npx prisma init`, then follow TRD. Set generator output to `../generated/prisma` (relative to the schema, so the client lands in `generated/` at the project root; `src/lib/server/db.ts` imports it by relative path). `prisma.config.ts`:
 
 ```ts
 import "dotenv/config";

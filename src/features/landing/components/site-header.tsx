@@ -22,6 +22,7 @@ import {
 import { cn } from "@/lib/utils";
 
 import { NAV_LINKS } from "../constants";
+import { HeaderAuthActions } from "./header-auth-actions";
 import { Logo } from "./logo";
 
 /** Scroll distance before the header may hide, so it never hides at the top. */
@@ -95,6 +96,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-1">
             <ModeToggle />
+            <HeaderAuthActions className="ml-1 hidden md:flex" />
 
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger
@@ -134,6 +136,11 @@ export function SiteHeader() {
                     ))}
                   </ul>
                 </nav>
+                <HeaderAuthActions
+                  stacked
+                  onNavigate={() => setMenuOpen(false)}
+                  className="mt-2 px-4"
+                />
               </SheetContent>
             </Sheet>
           </div>

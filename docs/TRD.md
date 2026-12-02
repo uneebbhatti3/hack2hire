@@ -15,7 +15,7 @@
 | Client data     | TanStack Query v5 (`@tanstack/react-query`)                                         | Provider in `src/providers/providers.tsx`, client factory in `src/lib/query-client.ts`. Server Components still read via services. |
 | Auth            | Better Auth + Prisma adapter                                                        |                                                                                                                                    |
 | ORM             | Prisma **7** with `@prisma/adapter-pg`                                              | ESM project                                                                                                                        |
-| Database        | PostgreSQL 17 in Docker (local)                                                     |                                                                                                                                    |
+| Database        | PostgreSQL 19 in Docker (local)                                                     |                                                                                                                                    |
 | Local email     | Mailpit in Docker                                                                   |                                                                                                                                    |
 | Quality         | ESLint, `tsc`, Playwright MCP                                                       | Vitest and Playwright Test recommended                                                                                             |
 

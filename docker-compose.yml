@@ -1,0 +1,47 @@
+# Local development database. Hosting and the production database are
+# undecided (D20), so this file is for local use only.
+#
+#   docker compose up -d     start (data is kept)
+#   docker compose down      stop (data is kept)
+#   docker compose down -v   stop AND DELETE all data
+name: hack2hire
+
+services:
+  db:
+    # Debian-based image, not alpine: alpine's musl libc handles collation
+    # differently from glibc, which can change sort order and index behaviour.
+    image: postgres:19
+    container_name: hack2hire-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    # Host port 5433, not 5432, so it does not clash with a PostgreSQL
+    # installed on the machine. Bound to localhost only.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    # PostgreSQL 18+ images keep data in a version folder under
+    # /var/lib/postgresql, so the volume mounts there, not at .../data.
+    volumes:
+      - hack2hire:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # Catches all development email. Nothing is delivered to real inboxes.
+  # SMTP on 1025, web inbox at http://localhost:8025 (localhost only).
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: hack2hire-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  hack2hire:
+    name: hack2hire
