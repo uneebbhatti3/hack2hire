@@ -10,14 +10,15 @@ Docs: https://better-auth.com/docs/reference/options and https://better-auth.com
 
 1. `src/lib/auth.ts`: `betterAuth` with `prismaAdapter(prisma, { provider: "postgresql" })`.
 2. `emailAndPassword`: enabled, `requireEmailVerification: true`, `revokeSessionsOnPasswordReset: true`.
-3. `emailVerification`: send function, `sendOnSignUp: true`, `sendOnSignIn: true`.
-4. Password reset send function.
+3. Email verification uses a **6-digit code**, not a link (owner decision, 2026-12-02): the `emailOTP` plugin with `overrideDefaultEmailVerification: true`, `otpLength: 6`, `expiresIn: 300`, `allowedAttempts: 3`, `storeOTP: "hashed"`; plus `emailVerification` with `sendOnSignUp`, `sendOnSignIn`, `autoSignInAfterVerification` and `afterEmailVerification` (sends the welcome email). Templates are React Email components in `src/lib/server/emails/`; `src/lib/server/auth-emails.tsx` pairs each event with its template.
+   - **Disable what is unused.** The plugin also exposes passwordless sign-in, code check, password reset and email change by code. Any of these would bypass the password, so they are in `disabledPaths`, and a `hooks.before` rule rejects any `send-verification-otp` request whose `type` is not `email-verification`. Without this, a sign-in code could be created for someone else's account and guessed.
+4. Password reset: **not built yet.** When it is, add it deliberately; do not just re-enable the plugin's reset endpoints.
 5. `user.additionalFields.platformRole`: default `USER`, **`input: false`**.
 6. `rateLimit`: `enabled: true`, `storage: "database"`, stricter rules for sign-in, sign-up and reset. Defaults are off in development. https://better-auth.com/docs/concepts/rate-limit
 7. `nextCookies()` as the **last** plugin.
 8. Handler: `export const { GET, POST } = toNextJsHandler(auth)` in `api/auth/[...all]/route.ts`.
 9. Client: `createAuthClient` from `better-auth/react`.
-10. Schema: `npx auth@latest generate`, then Prisma migrate and generate. Review the diff. Pin the installed Better Auth version.
+10. Schema: `npx auth@latest generate` (it cannot load `auth.ts` because of `server-only`, so point it at a temporary copy of the config with the same plugins and fields, then delete the copy), review the diff, then `npm run db:migrate` and `npm run db:generate`. `platformRole` is a Prisma enum. Pin the installed Better Auth version.
 
 Add a server helper `requireUser()` using `auth.api.getSession({ headers: await headers() })`, plus `requireVerified`, `requireOrganizer` and feature policies.
 

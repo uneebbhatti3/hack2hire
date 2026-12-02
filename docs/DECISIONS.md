@@ -6,7 +6,9 @@
 
 - Next.js full stack with TypeScript; Route Handlers for the API.
 - Prisma 7 (not 8), PostgreSQL, Docker for the database.
+- PostgreSQL 19 (`postgres:19`, Debian image) in Docker with the named volume `hack2hire_pgdata`, host port 5433 (owner asked for the latest version, 2026-12-02). Docker Compose is in `docker-compose.yml`; managed hosts may lag, so check the production version when D20 is decided.
 - Better Auth.
+- Email verification is a 6-digit code (Better Auth `emailOTP`), not a link (owner, 2026-12-02). Password reset is not built yet. Auth pages live in `src/app/(auth)`: `/login`, `/signup`, `/verify-email`.
 - Light and dark themes with the shadcn theme toggle (changed D17, 2026-11-30); both themes must be tested.
 - Palette (owner asked for a better colour scheme, 2026-11-30): brand blue `--brand` taken from the logo (also `--primary`) with a cyan partner `--brand-2` for gradients; light theme on cool slate neutrals, dark theme on neutral blacks (owner asked to drop the purple tint); one-click light/dark toggle button. Landing copy describes the platform in the present tense, with no "in progress" or "not open yet" messaging (owner request, 2026-11-30). Tokens live in `src/app/globals.css`.
 - TanStack Query v5 for client-side data fetching and mutations.

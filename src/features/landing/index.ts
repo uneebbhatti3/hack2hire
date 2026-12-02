@@ -3,6 +3,7 @@ export { Closing } from "./components/closing";
 export { Faq } from "./components/faq";
 export { Features } from "./components/features";
 export { Hero } from "./components/hero";
+export { Logo } from "./components/logo";
 export { Journey } from "./components/journey";
 export { SiteFooter } from "./components/site-footer";
 export { SiteHeader } from "./components/site-header";

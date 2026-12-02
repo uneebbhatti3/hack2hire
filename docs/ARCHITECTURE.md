@@ -26,8 +26,9 @@ src/
   providers/                # app-wide client providers (TanStack Query)
   lib/
     auth.ts  auth-client.ts  utils.ts  query-client.ts
-    server/ db.ts env.ts logger.ts errors.ts api.ts email.ts
-  generated/prisma/         # generated, git-ignored
+    server/ db.ts env.ts logger.ts errors.ts api.ts email.ts auth-emails.tsx
+    server/emails/          # React Email templates (layout, verification code, welcome)
+  (project root) generated/prisma/   # Prisma client, generated, git-ignored
   proxy.ts
 prisma/ schema.prisma  migrations/  seed.ts
 prisma.config.ts
